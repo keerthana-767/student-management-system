@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register Student</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .form-container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        h2 { text-align: center; color: #263859; }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #263859;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #263859;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Student Registration</h2>
+
+    <form th:action="@{/students/save}"
+          th:object="${student}" method="post">
+
+        <label>Full Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Department</label>
+        <input type="text" th:field="*{department}">
+
+        <label>Year</label>
+        <input type="number" th:field="*{year}" min="1" max="4" required>
+
+        <button type="submit">Register Student</button>
+    </form>
+
+    <a th:href="@{/students}">Back to Student List</a>
+</div>
+</body>
+</html>
